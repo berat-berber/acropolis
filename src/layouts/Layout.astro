@@ -1,0 +1,152 @@
+---
+import HarborBackground from '../components/HarborBackground.astro';
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="description" content="Mustafa Berat Berber — AI engineer. RAG pipelines, LLM agents, production-grade AI systems." />
+    <title>Mustafa Berat Berber — AI Engineer</title>
+  </head>
+  <body>
+    <HarborBackground />
+
+    <!-- Placeholder navbar: real links + styling land in the nav step. -->
+    <header class="nav">
+      <span class="brand">berat berber</span>
+      <nav class="links" aria-label="Primary">
+        <a href="#work">work</a>
+        <a href="#about">about</a>
+        <a href="#contact">contact</a>
+        <button id="harbor-mode" type="button" aria-label="Switch to day mode" aria-pressed="true">☀</button>
+      </nav>
+    </header>
+
+    <main>
+      <slot />
+    </main>
+
+    <style is:global>
+      :root {
+        /* Night palette; harbor.js keeps these in sync when day/night fades. */
+        --bg: #0d1324;
+        --ink: #ece6d6;
+        --hairline: color-mix(in srgb, var(--ink) 22%, transparent);
+        --sheet: color-mix(in srgb, var(--bg) 72%, transparent);
+        --bar: color-mix(in srgb, var(--bg) 55%, transparent);
+      }
+      html { background: var(--bg); scroll-behavior: smooth; }
+      [id] { scroll-margin-top: 96px; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font: 14px/1.6 ui-monospace, Menlo, Consolas, monospace;
+        letter-spacing: .02em;
+      }
+      main { position: relative; z-index: 1; }
+
+      .nav {
+        position: fixed;
+        top: 16px;
+        left: 0;
+        right: 0;
+        margin-inline: auto;
+        width: min(1100px, calc(100% - 32px));
+        z-index: 2;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 14px 20px;
+        box-sizing: border-box;
+        border: 1px solid var(--hairline);
+        border-radius: 16px;
+        background: var(--bar);
+        -webkit-backdrop-filter: blur(12px);
+        backdrop-filter: blur(12px);
+      }
+      .brand { font-weight: 600; letter-spacing: .06em; }
+      .links { display: flex; align-items: center; gap: 22px; }
+      .links a {
+        position: relative;
+        color: var(--ink);
+        text-decoration: none;
+        opacity: .75;
+        transition: opacity .15s ease;
+      }
+      .links a:hover { opacity: 1; }
+      /* Hover: a hairline box snaps around the item (links and mode toggle). */
+      .links a::after,
+      #harbor-mode::after,
+      a.box::after {
+        content: '';
+        position: absolute;
+        inset: -5px -8px;
+        border: 1px solid var(--ink);
+        opacity: 0;
+        transform: scale(.8);
+        transition: opacity .16s ease, transform .16s cubic-bezier(.2, .9, .3, 1.2);
+        pointer-events: none;
+      }
+      .links a:hover::after,
+      #harbor-mode:hover::after,
+      a.box:hover::after { opacity: 1; transform: scale(1); }
+      a.box { position: relative; opacity: .85; transition: opacity .15s ease; }
+      a.box:hover { opacity: 1; }
+      #harbor-mode {
+        position: relative;
+        padding: 6px 9px;
+        cursor: pointer;
+        font: 13px/1 ui-monospace, Menlo, Consolas, monospace;
+        color: var(--ink);
+        background: transparent;
+        border: 0;
+      }
+      #harbor-mode:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+
+      /* First viewport: nothing but the harbor, clear as day. */
+      .hero {
+        height: 100vh;
+        position: relative;
+      }
+      .cue {
+        position: absolute;
+        bottom: 5px;
+        left: 0;
+        right: 0;
+        text-align: center;
+        font-size: 12px;
+        letter-spacing: .12em;
+        opacity: .55;
+      }
+
+      /* The sheet scrolls up over the fixed sea; backdrop blur frosts it. */
+      .sheet {
+        width: min(1100px, calc(100% - 32px));
+        margin: 0 auto 24px;
+        box-sizing: border-box;
+        padding: 48px;
+        min-height: 70vh;
+        border: 1px solid var(--hairline);
+        border-radius: 24px;
+        background: var(--sheet);
+        -webkit-backdrop-filter: blur(16px);
+        backdrop-filter: blur(16px);
+      }
+      .sheet h1 {
+        margin: 0 0 16px;
+        font-size: 22px;
+        font-weight: 600;
+        letter-spacing: .04em;
+      }
+      .sheet p { margin: 0 0 14px; max-width: 62ch; opacity: .85; }
+      .sheet hr {
+        border: 0;
+        border-top: 1px solid var(--hairline);
+        margin: 28px 0;
+      }
+    </style>
+  </body>
+</html>

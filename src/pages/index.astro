@@ -1,0 +1,115 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+<Layout>
+  <section class="hero">
+    <div class="cue">scroll ↓</div>
+  </section>
+
+  <section class="sheet">
+    <header class="intro">
+      <h1>Mustafa Berat Berber</h1>
+      <p class="lede">
+        AI engineer. I build retrieval pipelines and LLM agents on a backend
+        foundation of .NET services, PostgreSQL, and deployments that stay up.
+      </p>
+    </header>
+
+    <section id="work" class="block">
+      <h2>work</h2>
+
+      <article class="proj">
+        <h3><a class="box" href="https://github.com/berat-berber/yaft" target="_blank" rel="noopener">yaft</a></h3>
+        <p>
+          A privacy-first finance tracker that reads Excel exports from Turkish
+          banks into one dashboard, so nobody has to hand bank credentials to a
+          third party. A .NET 10 API with EF Core over PostgreSQL and a
+          TypeScript frontend, deployed across Azure, Supabase and Netlify.
+        </p>
+        <p class="meta">2025 · <a class="box" href="https://github.com/berat-berber/yaft" target="_blank" rel="noopener">source</a></p>
+      </article>
+
+      <article class="proj">
+        <h3><a class="box" href="https://github.com/berat-berber/trim" target="_blank" rel="noopener">trim</a></h3>
+        <p>
+          A URL shortener split into write and read services behind an NGINX
+          reverse proxy: EF Core on the write path, Dapper on the read path, one
+          PostgreSQL table, Docker Compose, and CI-published images behind
+          Cloudflare.
+        </p>
+        <p class="meta">2026 · <a class="box" href="https://github.com/berat-berber/trim" target="_blank" rel="noopener">source</a></p>
+      </article>
+
+      <article class="proj">
+        <h3><a class="box" href="https://github.com/berat-berber/amazon-mini" target="_blank" rel="noopener">amazon-mini</a></h3>
+        <p>
+          A small e-commerce system with product search, orders and stock rules,
+          cached reads, and xUnit tests over the order flow. React frontend,
+          ASP.NET Core API, PostgreSQL, one Compose file to run it all.
+        </p>
+        <p class="meta">2026 · <a class="box" href="https://github.com/berat-berber/amazon-mini" target="_blank" rel="noopener">source</a></p>
+      </article>
+    </section>
+
+    <section id="about" class="block">
+      <h2>about</h2>
+      <p>
+        I'm a final-year computer science student in Turkey. My foundation is
+        backend engineering — APIs, relational data models, containers, the
+        unglamorous parts of deployment — and I build AI systems on top of it:
+        retrieval-augmented generation and agent loops that behave like
+        services, not demos.
+      </p>
+      <p>
+        I pick projects by the problem they remove, and I finish them: a running
+        deployment, tests where the logic deserves them, and a README that
+        explains the decisions. Everything above is that kind of project —
+        built to be used, not demonstrated.
+      </p>
+      <p>
+        Next on the bench: a retrieval application and an agent harness. I write
+        about what I build at beratberber.com.
+      </p>
+    </section>
+
+    <section id="contact" class="block">
+      <h2>contact</h2>
+      <p>Open to Erasmus+ internships at startups building with LLMs.</p>
+      <p class="rows">
+        <a class="box" href="https://github.com/berat-berber" target="_blank" rel="noopener">github</a>
+        <a class="box" href="https://www.linkedin.com/in/berat-berber" target="_blank" rel="noopener">linkedin</a>
+      </p>
+    </section>
+
+    <footer>© 2026 Mustafa Berat Berber · built with Astro</footer>
+  </section>
+</Layout>
+
+<style>
+  .intro h1 { font-size: 28px; font-weight: 600; margin: 0 0 14px; letter-spacing: .01em; }
+  .lede { font-size: 15px; line-height: 1.65; opacity: .85; margin: 0; max-width: 62ch; }
+
+  .block { border-top: 1px solid var(--hairline); margin-top: 44px; padding-top: 24px; }
+  .block h2 {
+    font-size: 12px; font-weight: 500; letter-spacing: .14em;
+    opacity: .6; margin: 0 0 22px;
+  }
+  .block p { font-size: 13px; line-height: 1.7; opacity: .8; margin: 0 0 14px; max-width: 68ch; }
+
+  .proj { margin-bottom: 30px; }
+  .proj:last-child { margin-bottom: 4px; }
+  .proj h3 { font-size: 16px; font-weight: 600; margin: 0 0 8px; }
+  .proj h3 a { color: var(--ink); text-decoration: none; }
+  .proj p { margin: 0 0 8px; }
+  .meta { font-size: 11px; letter-spacing: .05em; opacity: .6; }
+  .meta a { color: var(--ink); text-decoration: none; }
+
+  .rows { display: flex; gap: 26px; }
+  .rows a { color: var(--ink); text-decoration: none; font-size: 13px; }
+
+  footer {
+    border-top: 1px solid var(--hairline);
+    margin-top: 44px; padding-top: 18px;
+    font-size: 11px; letter-spacing: .05em; opacity: .55;
+  }
+</style>
