@@ -2,13 +2,25 @@
 import Layout from '../layouts/Layout.astro';
 ---
 <Layout>
-  <section class="hero">
-    <div class="cue">scroll ↓</div>
-  </section>
+  <div class="nav-track">
+    <header class="nav">
+      <span class="brand">berat berber</span>
+      <nav class="links" aria-label="Primary">
+        <a href="#work">work</a>
+        <a href="#about">about</a>
+        <a href="#contact">contact</a>
+        <button id="harbor-mode" type="button" aria-label="Switch to day mode" aria-pressed="true">☀</button>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="cue">scroll ↓</div>
+    </section>
+  </div>
 
   <section class="sheet">
     <header class="intro">
-      <h1>Mustafa Berat Berber</h1>
+      <h1>Berat Berber</h1>
       <p class="lede">
         AI engineer. I build retrieval pipelines and LLM agents on a backend
         foundation of .NET services, PostgreSQL, and deployments that stay up.
@@ -74,14 +86,14 @@ import Layout from '../layouts/Layout.astro';
 
     <section id="contact" class="block">
       <h2>contact</h2>
-      <p>Open to Erasmus+ internships at startups building with LLMs.</p>
       <p class="rows">
+        <a class="box" href="mailto:me@beratberber.com">me@beratberber.com</a>
         <a class="box" href="https://github.com/berat-berber" target="_blank" rel="noopener">github</a>
         <a class="box" href="https://www.linkedin.com/in/berat-berber" target="_blank" rel="noopener">linkedin</a>
       </p>
     </section>
 
-    <footer>© 2026 Mustafa Berat Berber · built with Astro</footer>
+    <footer>© 2026 berat berber</footer>
   </section>
 </Layout>
 

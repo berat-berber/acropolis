@@ -8,21 +8,10 @@ import HarborBackground from '../components/HarborBackground.astro';
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="description" content="Mustafa Berat Berber — AI engineer. RAG pipelines, LLM agents, production-grade AI systems." />
-    <title>Mustafa Berat Berber — AI Engineer</title>
+    <title>berat berber</title>
   </head>
   <body>
     <HarborBackground />
-
-    <!-- Placeholder navbar: real links + styling land in the nav step. -->
-    <header class="nav">
-      <span class="brand">berat berber</span>
-      <nav class="links" aria-label="Primary">
-        <a href="#work">work</a>
-        <a href="#about">about</a>
-        <a href="#contact">contact</a>
-        <button id="harbor-mode" type="button" aria-label="Switch to day mode" aria-pressed="true">☀</button>
-      </nav>
-    </header>
 
     <main>
       <slot />
@@ -38,7 +27,7 @@ import HarborBackground from '../components/HarborBackground.astro';
         --bar: color-mix(in srgb, var(--bg) 55%, transparent);
       }
       html { background: var(--bg); scroll-behavior: smooth; }
-      [id] { scroll-margin-top: 96px; }
+      [id] { scroll-margin-top: 24px; }
       body {
         margin: 0;
         background: var(--bg);
@@ -48,12 +37,13 @@ import HarborBackground from '../components/HarborBackground.astro';
       }
       main { position: relative; z-index: 1; }
 
+      /* Standalone bar ABOVE the harbor box (box starts at 84px). Pinned while
+         scrolling until the sheet's top reaches the bar's bottom, then the
+         sheet pushes it out (sticky track = .nav-track, ends at the sheet). */
       .nav {
-        position: fixed;
+        position: sticky;
         top: 16px;
-        left: 0;
-        right: 0;
-        margin-inline: auto;
+        margin: 16px auto 0;
         width: min(1100px, calc(100% - 32px));
         z-index: 2;
         display: flex;
@@ -106,9 +96,9 @@ import HarborBackground from '../components/HarborBackground.astro';
       }
       #harbor-mode:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
 
-      /* First viewport: nothing but the harbor, clear as day. */
+      /* First viewport: navbar inset in the box top, harbor below, clear. */
       .hero {
-        height: 100vh;
+        height: calc(100vh - 71px);
         position: relative;
       }
       .cue {

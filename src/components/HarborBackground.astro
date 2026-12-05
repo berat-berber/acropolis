@@ -1,7 +1,7 @@
 ---
 // Harbor animation confined to a fixed box in the content column (same width
 // as the sheet). The box never scrolls; the sheet slides up over it and frosts
-// it with backdrop blur. Day/night toggle lives in the box's bottom-right corner.
+// it with backdrop blur. Day/night toggle lives in the navbar.
 ---
 <div class="harbor-box">
   <canvas id="harbor-c" aria-hidden="true"></canvas>
@@ -19,6 +19,7 @@
     left: 0;
     right: 0;
     margin-inline: auto;
+    box-sizing: border-box;
     width: min(1100px, calc(100% - 32px));
     z-index: 0;
     pointer-events: none;
