@@ -13,7 +13,7 @@ const RAMP = ' .:-=+*#%@';
 
 // Night is two colours only: paper and ink, with everything else as ink at a different opacity (TONE).
 // Day adds colour: DAYC gives each kind of thing its own colour. The toggle cross-fades between the two.
-const DAY = { bg: [241, 236, 224], ink: [30, 46, 74] }, NIGHT = { bg: [13, 19, 36], ink: [236, 230, 214] };
+const DAY = { bg: [241, 236, 224], ink: [30, 46, 74] }, NIGHT = { bg: [26, 25, 23], ink: [236, 230, 214] };
 const TONE = {
   star: 1, cloud: .2, sun: 1, moon: 1, crest: .5, wave: .5,
   ground: .5, groundD: .62, rock: .72, rockD: .86, wall: .42, wallD: .68, roof: .95,
@@ -35,7 +35,8 @@ const DAYTONE = { cloud: .9 };   // day opacity multiplier per key (default 1: t
 const DAYSKY = { top: [140, 194, 228], hor: [248, 232, 206] };
 // The day sea is the exact negative of the night sea: the same water, ripples and foam, with every colour inverted.
 const INV = c => c.map(v => 255 - Math.round(v)), nightSea = a => NIGHT.bg.map((b, i) => b + (NIGHT.ink[i] - b) * a);
-const DAYSEA = { top: INV(nightSea(.07)), bot: INV(nightSea(.2)) };
+// Pinned from the old navy night palette so recolouring night doesn't shift day.
+const DAYSEA = { top: [226, 221, 207], bot: [197, 194, 183] };
 DAYC.crest = DAYC.wave = INV(NIGHT.ink); DAYTONE.crest = DAYTONE.wave = .5;
 let BGC = '', INK = '', SKYT = '', SKYH = '', SEAT = '', SEAB = '';
 const KC = {}, KT = {};   // colour and opacity multiplier per key, for the current mix of day and night
@@ -276,11 +277,12 @@ const cnt = new Uint8Array(128), seen = new Uint8Array(9);   // (not `ms`: frame
 function init() {
   dpr = Math.min(devicePixelRatio || 1, 2); W = cv.clientWidth; H = cv.clientHeight;
   cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  cw = ch = clamp(Math.round(W / 125), 7, 12); // square cells
+  const refW = Math.min(1100, W - 32); // tile grain pinned to the content column, not the viewport
+  cw = ch = clamp(Math.round(refW / 125), 7, 12); // square cells
   ctx.font = '600 ' + Math.round(ch * .95) + 'px "DejaVu Sans Mono", Menlo, Consolas, monospace';
   ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
   cols = Math.ceil(W / cw) + 1; rows = Math.ceil(H / ch) + 1; R = ch / cw; Hh = rows * R;
-  sv0 = Hh * .68; kk = clamp(cols / 170, .45, 1.15);
+  sv0 = Hh * .68; kk = clamp((Math.ceil(refW / cw) + 1) / 170, .45, 1.15);
   ic = cols * .5; iw = cols * .3; peak = Hh * .03;
   CH = new Array(cols * rows).fill(' '); KEY = new Array(cols * rows).fill(''); AL = new Float32Array(cols * rows); TA = new Float32Array(cols * rows);
   SURF = new Float32Array(cols); SL = new Float32Array(cols);

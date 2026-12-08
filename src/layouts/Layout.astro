@@ -1,5 +1,8 @@
 ---
 import HarborBackground from '../components/HarborBackground.astro';
+import '@fontsource/pixelify-sans/400.css';
+import '@fontsource/pixelify-sans/700.css';
+import '@fontsource/ibm-plex-mono/400.css';
 ---
 <!doctype html>
 <html lang="en">
@@ -20,11 +23,14 @@ import HarborBackground from '../components/HarborBackground.astro';
     <style is:global>
       :root {
         /* Night palette; harbor.js keeps these in sync when day/night fades. */
-        --bg: #0d1324;
+        --bg: #1a1917;
         --ink: #ece6d6;
         --hairline: color-mix(in srgb, var(--ink) 22%, transparent);
-        --sheet: color-mix(in srgb, var(--bg) 72%, transparent);
-        --bar: color-mix(in srgb, var(--bg) 55%, transparent);
+        /* Bar stays near-opaque so its tone matches the fade pools; the sheet
+           is deliberately see-through (user wants the harbor blurred visible
+           through the content), accepting the day tint over the sea. */
+        --sheet: color-mix(in srgb, var(--bg) 60%, transparent);
+        --bar: color-mix(in srgb, var(--bg) 94%, transparent);
       }
       html { background: var(--bg); scroll-behavior: smooth; }
       [id] { scroll-margin-top: 24px; }
@@ -32,32 +38,46 @@ import HarborBackground from '../components/HarborBackground.astro';
         margin: 0;
         background: var(--bg);
         color: var(--ink);
-        font: 14px/1.6 ui-monospace, Menlo, Consolas, monospace;
+        /* Type pairing: Pixelify Sans (pixel art with true lowercase, real
+           400/700) for chrome: nav, headings, cue, footer; sizes 16/32.
+           IBM Plex Mono for prose. */
+        font: 14px/1.6 "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
         letter-spacing: .02em;
       }
       main { position: relative; z-index: 1; }
 
-      /* Standalone bar ABOVE the harbor box (box starts at 84px). Pinned while
-         scrolling until the sheet's top reaches the bar's bottom, then the
-         sheet pushes it out (sticky track = .nav-track, ends at the sheet). */
+      /* Full-bleed frost bar, no box. One fade: a 96px band below the bottom
+         edge feathering --bg into the live sea (same lip language as the
+         sheet's top edge, mirrored). Fixed: always on screen; the sheet
+         scrolls underneath it. */
       .nav {
-        position: sticky;
-        top: 16px;
-        margin: 16px auto 0;
-        width: min(1100px, calc(100% - 32px));
+        position: fixed;
+        top: 0;
+        left: 0;
+        margin: 0;
+        width: 100%;
         z-index: 2;
         display: flex;
         align-items: center;
         justify-content: space-between;
-        padding: 14px 20px;
+        padding: 24px max(48px, 12%);
         box-sizing: border-box;
-        border: 1px solid var(--hairline);
-        border-radius: 16px;
+        font: 16px/1.6 "Pixelify Sans", ui-monospace, Menlo, Consolas, monospace;
         background: var(--bar);
         -webkit-backdrop-filter: blur(12px);
         backdrop-filter: blur(12px);
       }
-      .brand { font-weight: 600; letter-spacing: .06em; }
+      .nav::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 100%;
+        height: 96px;
+        pointer-events: none;
+        background: linear-gradient(to bottom, var(--bg), transparent);
+      }
+      .brand { font-weight: 700; font-size: 20px; letter-spacing: .04em; }
       .links { display: flex; align-items: center; gap: 22px; }
       .links a {
         position: relative;
@@ -89,16 +109,17 @@ import HarborBackground from '../components/HarborBackground.astro';
         position: relative;
         padding: 6px 9px;
         cursor: pointer;
-        font: 13px/1 ui-monospace, Menlo, Consolas, monospace;
+        font: 16px/1 "Pixelify Sans", ui-monospace, Menlo, Consolas, monospace;
         color: var(--ink);
         background: transparent;
         border: 0;
       }
       #harbor-mode:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
 
-      /* First viewport: navbar inset in the box top, harbor below, clear. */
+      /* First viewport: navbar over the harbor, sea below, clear.
+         Full 100vh: the fixed nav is out of flow and overlays the top. */
       .hero {
-        height: calc(100vh - 71px);
+        height: 100vh;
         position: relative;
       }
       .cue {
@@ -107,31 +128,56 @@ import HarborBackground from '../components/HarborBackground.astro';
         left: 0;
         right: 0;
         text-align: center;
-        font-size: 12px;
+        font-family: "Pixelify Sans", ui-monospace, Menlo, Consolas, monospace;
+        font-size: 16px;
         letter-spacing: .12em;
         opacity: .55;
       }
 
-      /* The sheet scrolls up over the fixed sea; backdrop blur frosts it. */
+      /* No box: the sheet is full-bleed frost, feathered at sides (12%),
+         bottom (22vh) and top (96px) so it emerges softly from the sea as it
+         scrolls up. Content padding matches the fade zones so text always sits
+         in the clear middle; on wide screens the content uses the sides. */
       .sheet {
-        width: min(1100px, calc(100% - 32px));
-        margin: 0 auto 24px;
+        position: relative;
+        width: 100%;
+        margin: 0;
         box-sizing: border-box;
-        padding: 48px;
+        padding: 96px max(48px, 12%) calc(22vh + 48px);
         min-height: 70vh;
-        border: 1px solid var(--hairline);
-        border-radius: 24px;
+      }
+      .sheet::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -1;
         background: var(--sheet);
         -webkit-backdrop-filter: blur(16px);
         backdrop-filter: blur(16px);
       }
-      .sheet h1 {
-        margin: 0 0 16px;
-        font-size: 22px;
-        font-weight: 600;
-        letter-spacing: .04em;
+      .sheet::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+        pointer-events: none;
+        background:
+          linear-gradient(to bottom, var(--bg), transparent 96px),
+          linear-gradient(to right, var(--bg), transparent 12%, transparent 88%, var(--bg)),
+          linear-gradient(to top, var(--bg), transparent 22vh);
       }
-      .sheet p { margin: 0 0 14px; max-width: 62ch; opacity: .85; }
+      .sheet > * { position: relative; z-index: 1; }
+      /* Lead-in above the top edge: feathers the live sea into --bg before the
+         frost begins, so the emergence has no texture jump at the boundary. */
+      .sheet > .sheet-lip {
+        position: absolute;
+        inset: -96px 0 auto 0;
+        height: 96px;
+        z-index: 0;
+        pointer-events: none;
+        background: linear-gradient(to bottom, transparent, var(--bg));
+      }
+      .sheet p { margin: 0 0 14px; opacity: .85; }
       .sheet hr {
         border: 0;
         border-top: 1px solid var(--hairline);
