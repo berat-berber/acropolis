@@ -87,22 +87,33 @@ import '@fontsource/ibm-plex-mono/400.css';
         transition: opacity .15s ease;
       }
       .links a:hover { opacity: 1; }
-      /* Hover: a hairline box snaps around the item (links and mode toggle). */
-      .links a::after,
-      #harbor-mode::after,
-      a.box::after {
-        content: '';
+      /* Hover: two hairline strokes start at the outline point nearest the
+         cursor and trace the perimeter in opposite directions (half each),
+         meeting at the opposite point. The script below rebuilds the two
+         half-paths per enter; leave retraces the tips back to the start. */
+      .hover-box {
         position: absolute;
         inset: -5px -8px;
-        border: 1px solid var(--ink);
-        opacity: 0;
-        transform: scale(.8);
-        transition: opacity .16s ease, transform .16s cubic-bezier(.2, .9, .3, 1.2);
+        width: calc(100% + 16px);
+        height: calc(100% + 10px);
+        overflow: visible;
         pointer-events: none;
       }
-      .links a:hover::after,
-      #harbor-mode:hover::after,
-      a.box:hover::after { opacity: 1; transform: scale(1); }
+      .hover-box path {
+        fill: none;
+        stroke: var(--ink);
+        stroke-width: 1;
+        vector-effect: non-scaling-stroke;
+        stroke-dasharray: 1;
+        stroke-dashoffset: 1;
+        transition: stroke-dashoffset .22s cubic-bezier(.3, .7, .3, 1);
+      }
+      .links a:hover .hover-box path,
+      #harbor-mode:hover .hover-box path,
+      a.box:hover .hover-box path { stroke-dashoffset: 0; }
+      @media (prefers-reduced-motion: reduce) {
+        .hover-box path { transition: none; }
+      }
       a.box { position: relative; opacity: .85; transition: opacity .15s ease; }
       a.box:hover { opacity: 1; }
       #harbor-mode {
@@ -184,5 +195,73 @@ import '@fontsource/ibm-plex-mono/400.css';
         margin: 28px 0;
       }
     </style>
+
+    <script>
+      import '../scripts/mode.js';
+
+      // Hover surround: two hairlines start at the outline point nearest the
+      // cursor and walk the rectangle in opposite directions (half perimeter
+      // each), meeting at the opposite point. stroke-dashoffset animates the
+      // draw; reversing it on leave retreats the tips back to the start.
+      const NS = 'http://www.w3.org/2000/svg';
+      const PX = 8, PY = 5; // outline inset, matches .hover-box
+      const CW = { top: [1, 0], right: [0, 1], bottom: [-1, 0], left: [0, -1] };
+      const NEXT = { top: 'right', right: 'bottom', bottom: 'left', left: 'top' };
+      const PREV = { top: 'left', left: 'bottom', bottom: 'right', right: 'top' };
+
+      function edgeOf(w, h, x, y) {
+        if (y === 0) return 'top';
+        if (y === h) return 'bottom';
+        if (x === 0) return 'left';
+        return 'right';
+      }
+      function halfPath(w, h, x, y, dir) {
+        const pts = [[x, y]];
+        let edge = edgeOf(w, h, x, y), rem = w + h;
+        const order = dir === 1 ? NEXT : PREV;
+        while (rem > 0) {
+          let [dx, dy] = CW[edge];
+          if (dir === -1) { dx = -dx; dy = -dy; }
+          const corner = {
+            top: dir === 1 ? w : 0,
+            bottom: dir === 1 ? 0 : w,
+            left: dir === 1 ? 0 : h,
+            right: dir === 1 ? h : 0,
+          }[edge];
+          const along = dx !== 0 ? x : y;
+          const step = Math.min(rem, Math.abs(corner - along));
+          x += dx * step; y += dy * step; rem -= step;
+          pts.push([x, y]);
+          if (rem > 0) edge = order[edge];
+        }
+        return 'M' + pts.map(p => p.join(' ')).join(' L');
+      }
+      document.querySelectorAll('.links a, #harbor-mode, a.box').forEach((el) => {
+        const svg = document.createElementNS(NS, 'svg');
+        svg.setAttribute('class', 'hover-box');
+        svg.setAttribute('aria-hidden', 'true');
+        svg.setAttribute('preserveAspectRatio', 'none');
+        const paths = [0, 1].map(() => {
+          const p = document.createElementNS(NS, 'path');
+          p.setAttribute('pathLength', '1');
+          svg.appendChild(p);
+          return p;
+        });
+        el.appendChild(svg);
+        el.addEventListener('mouseenter', (e) => {
+          const r = el.getBoundingClientRect();
+          const w = Math.round(r.width) + PX * 2, h = Math.round(r.height) + PY * 2;
+          svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+          // nearest outline point to the cursor, in outline-local coords
+          const cx = Math.round(e.clientX - r.left) + PX;
+          const cy = Math.round(e.clientY - r.top) + PY;
+          const d = [cx, w - cx, cy, h - cy];
+          const i = d.indexOf(Math.min(...d));
+          const [sx, sy] = i === 0 ? [0, cy] : i === 1 ? [w, cy] : i === 2 ? [cx, 0] : [cx, h];
+          paths[0].setAttribute('d', halfPath(w, h, sx, sy, 1));
+          paths[1].setAttribute('d', halfPath(w, h, sx, sy, -1));
+        });
+      });
+    </script>
   </body>
 </html>

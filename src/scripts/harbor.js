@@ -412,12 +412,8 @@ document.addEventListener('visibilitychange', () => {
 });
 
 window.addEventListener('resize', init);
-const btn = document.getElementById('harbor-mode');
-btn.addEventListener('click', () => {
-  dark = !dark;
-  btn.textContent = dark ? '☀' : '☾';
-  btn.setAttribute('aria-pressed', String(dark));
-  btn.setAttribute('aria-label', dark ? 'Switch to day mode' : 'Switch to night mode');
-});
+// Day/night chrome lives in mode.js (button glyph/aria); it announces flips
+// here so this file stays a pure simulation port.
+document.addEventListener('harbor:mode', (e) => { dark = e.detail.dark; });
 init();
 requestAnimationFrame(frame);

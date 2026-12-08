@@ -80,11 +80,19 @@ import Layout from '../layouts/Layout.astro';
 
     <section id="contact" class="block">
       <h2>contact</h2>
-      <p class="rows">
-        <a class="box" href="mailto:me@beratberber.com">me@beratberber.com</a>
-        <a class="box" href="https://github.com/berat-berber" target="_blank" rel="noopener">github</a>
-        <a class="box" href="https://www.linkedin.com/in/berat-berber" target="_blank" rel="noopener">linkedin</a>
-      </p>
+      <div class="rows">
+        <div class="col">
+          <a class="box" href="mailto:me@beratberber.com">me@beratberber.com</a>
+          <a class="box" href="https://x.com/berat0x6" target="_blank" rel="noopener">twitter</a>
+          <a class="box" href="https://github.com/berat-berber" target="_blank" rel="noopener">github</a>
+          <a class="box" href="https://www.linkedin.com/in/berat-berber" target="_blank" rel="noopener">linkedin</a>
+        </div>
+        <div class="col">
+          <a class="box" href="https://www.upwork.com/freelancers/~01641d69216dd658c6" target="_blank" rel="noopener">upwork</a>
+          <a class="box" href="https://cal.com/berat-berber" target="_blank" rel="noopener">cal.com</a>
+          <a class="box" href="https://linktr.ee/beratberber" target="_blank" rel="noopener">linktree</a>
+        </div>
+      </div>
     </section>
 
     <footer>© 2026 berat berber</footer>
@@ -115,7 +123,8 @@ import Layout from '../layouts/Layout.astro';
   .meta { font-size: 11px; letter-spacing: .05em; opacity: .6; }
   .meta a { color: var(--ink); text-decoration: none; }
 
-  .rows { display: flex; gap: 26px; }
+  .rows { display: flex; flex-wrap: wrap; gap: 24px 56px; }
+  .rows .col { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
   .rows a { color: var(--ink); text-decoration: none; font-size: 13px; }
 
   footer {
