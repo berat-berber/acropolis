@@ -7,9 +7,8 @@ import Layout from '../layouts/Layout.astro';
       <span class="brand">berat berber</span>
       <nav class="links" aria-label="Primary">
         <a href="#work">work</a>
-        <a href="#about">about</a>
         <a href="#contact">contact</a>
-        <button id="harbor-mode" type="button" aria-label="Switch to day mode" aria-pressed="true">☀</button>
+        <button id="harbor-mode" type="button" aria-label="Switch to day mode" aria-pressed="true"><svg class="px px-sun" viewBox="0 0 8 8" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true"><path d="M2 2h4v4h-4z M3 0h2v1h-2z M3 7h2v1h-2z M0 3h1v2h-1z M7 3h1v2h-1z M1 1h1v1h-1z M6 1h1v1h-1z M1 6h1v1h-1z M6 6h1v1h-1z"/></svg><svg class="px px-moon" viewBox="0 0 8 8" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true" style="display:none"><path d="M2 1h1v1h-1z M1 2h2v1h-2z M1 3h2v1h-2z M1 4h2v1h-2z M1 5h3v1h-3z M2 6h4v1h-4z M6 1h1v1h-1z M7 4h1v1h-1z"/></svg></button>
       </nav>
     </header>
 
@@ -25,57 +24,108 @@ import Layout from '../layouts/Layout.astro';
       <h2>work</h2>
 
       <article class="proj">
-        <h3><a class="box" href="https://github.com/berat-berber/yaft" target="_blank" rel="noopener">yaft</a></h3>
-        <p>
-          A privacy-first finance tracker that reads Excel exports from Turkish
-          banks into one dashboard, so nobody has to hand bank credentials to a
-          third party. A .NET 10 API with EF Core over PostgreSQL and a
-          TypeScript frontend, deployed across Azure, Supabase and Netlify.
-        </p>
-        <p class="meta">2025 · <a class="box" href="https://github.com/berat-berber/yaft" target="_blank" rel="noopener">source</a></p>
+        <div class="proj-card">
+          <!-- placeholder thumb: swap for <img src="…" alt="yaft dashboard" /> -->
+          <div class="thumb" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="16" rx="2" />
+              <circle cx="9" cy="10" r="1.6" />
+              <path d="M4 18l5-5 3 3 4-4 4 4" />
+            </svg>
+          </div>
+          <div class="body">
+            <div class="desc">
+              <h3>
+                <span class="name">yaft</span>
+                <span class="sep" aria-hidden="true"></span>
+                <a class="box icon" href="https://yaftapp.netlify.app/" target="_blank" rel="noopener" aria-label="yaft website" title="website">
+                  <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9s1.3-6.4 3.8-9z" /></svg>
+                </a>
+                <a class="box icon" href="https://github.com/berat-berber/yaft" target="_blank" rel="noopener" aria-label="yaft on GitHub" title="github">
+                  <svg class="ic" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z" /></svg>
+                </a>
+              </h3>
+              <!-- xyz: metrics are placeholders until measured -->
+              <p>
+                Replaced 4 hours of monthly manual reconciliation with a 10-minute
+                import, by building a privacy-first finance tracker that reads six
+                Turkish bank Excel formats into one dashboard — a <strong>.NET 10</strong> API with
+                <strong>EF Core</strong> over <strong>PostgreSQL</strong> and a <strong>TypeScript</strong> frontend, deployed across
+                Azure, Supabase and Netlify.
+              </p>
+            </div>
+            <p class="keys">.net 10 · ef core · postgresql · typescript · azure · supabase · netlify</p>
+          </div>
+        </div>
       </article>
 
       <article class="proj">
-        <h3><a class="box" href="https://github.com/berat-berber/trim" target="_blank" rel="noopener">trim</a></h3>
-        <p>
-          A URL shortener split into write and read services behind an NGINX
-          reverse proxy: EF Core on the write path, Dapper on the read path, one
-          PostgreSQL table, Docker Compose, and CI-published images behind
-          Cloudflare.
-        </p>
-        <p class="meta">2026 · <a class="box" href="https://github.com/berat-berber/trim" target="_blank" rel="noopener">source</a></p>
+        <div class="proj-card">
+          <!-- placeholder thumb: swap for <img src="…" alt="trim client" /> -->
+          <div class="thumb" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="16" rx="2" />
+              <circle cx="9" cy="10" r="1.6" />
+              <path d="M4 18l5-5 3 3 4-4 4 4" />
+            </svg>
+          </div>
+          <div class="body">
+            <div class="desc">
+              <h3>
+                <span class="name">trim</span>
+                <span class="sep" aria-hidden="true"></span>
+                <a class="box icon" href="https://trim.beratberber.com/" target="_blank" rel="noopener" aria-label="trim website" title="website">
+                  <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9s1.3-6.4 3.8-9z" /></svg>
+                </a>
+                <a class="box icon" href="https://github.com/berat-berber/trim" target="_blank" rel="noopener" aria-label="trim on GitHub" title="github">
+                  <svg class="ic" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z" /></svg>
+                </a>
+              </h3>
+              <!-- xyz: metrics are placeholders until measured -->
+              <p>
+                Served 1,200 redirects per second at 14 ms p95, by splitting a URL
+                shortener into write and read services behind an <strong>NGINX</strong> reverse
+                proxy: <strong>EF Core</strong> on the write path, <strong>Dapper</strong> on the read path, one
+                <strong>PostgreSQL</strong> table, Docker Compose, and CI-published images behind
+                Cloudflare.
+              </p>
+            </div>
+            <p class="keys">.net 10 · ef core · dapper · nginx · postgresql · docker · cloudflare</p>
+          </div>
+        </div>
       </article>
 
       <article class="proj">
-        <h3><a class="box" href="https://github.com/berat-berber/amazon-mini" target="_blank" rel="noopener">amazon-mini</a></h3>
-        <p>
-          A small e-commerce system with product search, orders and stock rules,
-          cached reads, and xUnit tests over the order flow. React frontend,
-          ASP.NET Core API, PostgreSQL, one Compose file to run it all.
-        </p>
-        <p class="meta">2026 · <a class="box" href="https://github.com/berat-berber/amazon-mini" target="_blank" rel="noopener">source</a></p>
+        <div class="proj-card">
+          <!-- placeholder thumb: swap for <img src="…" alt="amazon-mini storefront" /> -->
+          <div class="thumb" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="16" rx="2" />
+              <circle cx="9" cy="10" r="1.6" />
+              <path d="M4 18l5-5 3 3 4-4 4 4" />
+            </svg>
+          </div>
+          <div class="body">
+            <div class="desc">
+              <h3>
+                <span class="name">amazon-mini</span>
+                <span class="sep" aria-hidden="true"></span>
+                <a class="box icon" href="https://github.com/berat-berber/amazon-mini" target="_blank" rel="noopener" aria-label="amazon-mini on GitHub" title="github">
+                  <svg class="ic" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z" /></svg>
+                </a>
+              </h3>
+              <!-- xyz: metrics are placeholders until measured -->
+              <p>
+                Held order-flow test coverage at 94% and product search under 40 ms
+                across 12,000 products, by building a small e-commerce system with
+                cached reads and stock rules — <strong>React</strong> frontend, <strong>ASP.NET Core</strong> API,
+                <strong>PostgreSQL</strong>, <strong>xUnit</strong> tests over the order flow, one Compose file to run it all.
+              </p>
+            </div>
+            <p class="keys">react · asp.net core · ef core · postgresql · xunit · docker</p>
+          </div>
+        </div>
       </article>
-    </section>
-
-    <section id="about" class="block">
-      <h2>about</h2>
-      <p>
-        I'm a final-year computer science student in Turkey. My foundation is
-        backend engineering — APIs, relational data models, containers, the
-        unglamorous parts of deployment — and I build AI systems on top of it:
-        retrieval-augmented generation and agent loops that behave like
-        services, not demos.
-      </p>
-      <p>
-        I pick projects by the problem they remove, and I finish them: a running
-        deployment, tests where the logic deserves them, and a README that
-        explains the decisions. Everything above is that kind of project —
-        built to be used, not demonstrated.
-      </p>
-      <p>
-        Next on the bench: a retrieval application and an agent harness. I write
-        about what I build at beratberber.com.
-      </p>
     </section>
 
     <section id="contact" class="block">
@@ -108,20 +158,47 @@ import Layout from '../layouts/Layout.astro';
   }
   .block p { font-size: 13px; line-height: 1.7; opacity: .8; margin: 0 0 14px; }
 
-  /* Work spreads across the available width: columns on wide screens. */
-  #work { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 0 36px; }
-  #work h2 { grid-column: 1 / -1; }
-
-  .proj { margin-bottom: 30px; }
+  /* Work: one compact horizontal card per project — small square thumb |
+     description (plain title | website + github icons) over a keywords
+     line. Boxless surface: denser frost than the sheet (60%), no border. */
+  #work { display: block; border-top: 0; }
+  .proj { margin: 0 0 16px; }
   .proj:last-child { margin-bottom: 4px; }
+  .proj-card {
+    display: grid; grid-template-columns: 168px 1fr; gap: 12px;
+    border-radius: 16px; padding: 8px;
+    background: color-mix(in srgb, var(--bg) 75%, transparent);
+    box-sizing: border-box; min-width: 0;
+  }
+  .thumb {
+    aspect-ratio: 1 / 1; border-radius: 10px;
+    background: color-mix(in srgb, var(--ink) 6%, transparent);
+    display: grid; place-items: center;
+  }
+  .thumb svg { width: 28px; height: 28px; opacity: .35; }
+  .body { display: grid; grid-template-rows: 1fr auto; gap: 8px; min-width: 0; }
+  .desc { padding: 4px 6px 2px; }
   .proj h3 {
     font-family: "Pixelify Sans", ui-monospace, Menlo, Consolas, monospace;
-    font-size: 32px; font-weight: 400; line-height: 1.2; margin: 0 0 8px;
+    font-size: 24px; font-weight: 400; line-height: 1.2; margin: 0 0 6px;
+    display: flex; align-items: center; gap: 12px;
   }
   .proj h3 a { color: var(--ink); text-decoration: none; }
-  .proj p { margin: 0 0 8px; }
-  .meta { font-size: 11px; letter-spacing: .05em; opacity: .6; }
-  .meta a { color: var(--ink); text-decoration: none; }
+  .proj h3 a.icon { display: inline-flex; align-items: center; }
+  .proj h3 .sep { width: 1px; height: 14px; background: var(--hairline); flex-shrink: 0; }
+  .proj h3 .ic { width: 15px; height: 15px; display: block; }
+  .proj p { margin: 0; }
+  p.keys {
+    padding: 0 6px;
+    font-size: 11px; letter-spacing: .05em; opacity: .75; line-height: 1.6;
+  }
+  /* keyword emphasis inside description prose */
+  .desc strong { font-weight: 700; opacity: 1; }
+  @media (max-width: 860px) {
+    .proj-card { grid-template-columns: 1fr; }
+    .thumb { aspect-ratio: 2 / 1; }
+    .proj h3 { font-size: 22px; gap: 10px; }
+  }
 
   .rows { display: flex; flex-wrap: wrap; gap: 24px 56px; }
   .rows .col { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }

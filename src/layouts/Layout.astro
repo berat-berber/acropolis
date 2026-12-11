@@ -3,6 +3,7 @@ import HarborBackground from '../components/HarborBackground.astro';
 import '@fontsource/pixelify-sans/400.css';
 import '@fontsource/pixelify-sans/700.css';
 import '@fontsource/ibm-plex-mono/400.css';
+import '@fontsource/ibm-plex-mono/700.css';
 ---
 <!doctype html>
 <html lang="en">
@@ -127,13 +128,18 @@ import '@fontsource/ibm-plex-mono/400.css';
       a.box:hover { opacity: 1; }
       #harbor-mode {
         position: relative;
-        padding: 6px 9px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0;
+        height: 1.6em; /* same box height as .links a: 16px x 1.6 line-height */
         cursor: pointer;
-        font: 16px/1 "Pixelify Sans", ui-monospace, Menlo, Consolas, monospace;
+        font: 16px/1.6 "Pixelify Sans", ui-monospace, Menlo, Consolas, monospace;
         color: var(--ink);
         background: transparent;
         border: 0;
       }
+      #harbor-mode .px { width: 16px; height: 16px; display: block; }
       #harbor-mode:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
 
       /* First viewport: navbar over the harbor, sea below, clear.

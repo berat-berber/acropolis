@@ -4,11 +4,10 @@ const btn = document.getElementById('harbor-mode');
 let dark = btn.getAttribute('aria-pressed') !== 'false'; // markup opens at night
 
 function render() {
-  // Swap only the glyph text node: textContent would wipe the hover-box SVG
-  // that Layout appends inside the button.
-  const glyph = Array.from(btn.childNodes).find((n) => n.nodeType === Node.TEXT_NODE);
-  if (glyph) glyph.nodeValue = dark ? '☀' : '☾';
-  else btn.prepend(document.createTextNode(dark ? '☀' : '☾'));
+  // Toggle the two pixel icons by display; never touch innerHTML — Layout
+  // appends the hover-box SVG inside the button and it must survive.
+  btn.querySelector('.px-sun').style.display = dark ? '' : 'none';
+  btn.querySelector('.px-moon').style.display = dark ? 'none' : '';
   btn.setAttribute('aria-pressed', String(dark));
   btn.setAttribute('aria-label', dark ? 'Switch to day mode' : 'Switch to night mode');
 }
