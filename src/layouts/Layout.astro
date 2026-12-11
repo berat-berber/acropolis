@@ -91,6 +91,15 @@ import '@fontsource/ibm-plex-mono/400.css';
          cursor and trace the perimeter in opposite directions (half each),
          meeting at the opposite point. The script below rebuilds the two
          half-paths per enter; leave retraces the tips back to the start. */
+          /* Hit area = the outline rect, so hover fires at the box edge, not the text. */
+      .links a::before,
+      #harbor-mode::before,
+      a.box::before {
+        content: '';
+        position: absolute;
+        inset: -5px -8px;
+      }
+
       .hover-box {
         position: absolute;
         inset: -5px -8px;
